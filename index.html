@@ -3813,6 +3813,75 @@
         }
         /* — কার্ডের ভেতরের আইকন: বড় বাটনের সাথে মিলিয়ে 11px → 13px — */
         #app .member-card svg { width: 13px; height: 13px; }
+        /* =====================================================================
+           হেডলাইন নোটিশ + প্রিমিয়াম বাটন/কার্ড (সর্বশেষ লেয়ার)
+           ===================================================================== */
+        /* — হেডলাইন নোটিশ ব্যানার (মেম্বার প্যানেলের উপরে): খুব হালকা
+           মিন্ট কার্ড, মোটা সবুজ বাম বর্ডার, গাঢ় স্পষ্ট লেখা — */
+        #app .notice-banner {
+            background-color: #F0FDF4 !important;
+            background-image: none !important;
+            border: 1px solid #BBF7D0 !important;
+            border-left: 8px solid #059669 !important;
+            box-shadow: 0 8px 20px -12px rgba(5, 150, 105, 0.35) !important;
+        }
+        #app .notice-banner .notice-banner-icon svg { width: 1.25rem; height: 1.25rem; }
+        /* — মেম্বার মেনু বাটন: এমারল্ড প্রিমিয়াম — সাদা কার্ড, 24px গোল
+           কোণা, হালকা ছায়া, আইকন নরম সবুজ টাইলে; সিলেক্ট করা বাটনে
+           সবুজ গ্রেডিয়েন্ট + সাদা লেখা + গভীর ছায়া — */
+        #app .member-nav-btn {
+            background-color: #FFFFFF !important;
+            background-image: none !important;
+            color: #1F2937 !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 24px !important;
+            box-shadow: 0 1px 2px rgba(31, 41, 55, 0.06), 0 8px 20px -12px rgba(5, 150, 105, 0.25) !important;
+        }
+        #app .member-nav-btn .member-nav-icon-tile {
+            width: 2rem; height: 2rem; border-radius: 0.75rem;
+            background-color: #D1FAE5; color: #059669;
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        #app .member-nav-btn:hover { background-color: #F0FDF4 !important; }
+        #app .member-nav-btn.is-active,
+        #app .member-nav-grid button.member-nav-btn.is-active {
+            background-color: #059669 !important;
+            background-image: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #059669 !important;
+            box-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.60), 0 0 20px -6px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        }
+        #app .member-nav-grid button.member-nav-btn.is-active * { color: #FFFFFF !important; }
+        #app .member-nav-btn.is-active .member-nav-icon-tile {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+            color: #FFFFFF !important;
+        }
+        /* — মেম্বার ব্যালেন্স কার্ড: গভীর এমারল্ড-টিল গ্রেডিয়েন্ট — */
+        #app .member-balance-hero--deposit {
+            background-color: #047857 !important;
+            background-image: linear-gradient(135deg, #047857 0%, #0F766E 100%) !important;
+            border-color: rgba(45, 212, 191, 0.55) !important;
+            box-shadow: 0 14px 30px -12px rgba(15, 118, 110, 0.55), 0 0 26px -8px rgba(13, 148, 136, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+        }
+        /* — অ্যাডমিন হোমের ৪টি স্ট্যাট কার্ড: গভীর এমারল্ড-টিল গ্রেডিয়েন্ট — */
+        #app .bg-white.admin-stat-card--members,
+        #app .bg-white.admin-stat-card--balance,
+        #app .bg-white.admin-stat-card--meals,
+        #app .bg-white.admin-stat-card--due {
+            background-color: #047857 !important;
+            background-image: linear-gradient(135deg, #047857 0%, #0F766E 100%) !important;
+            border-color: rgba(45, 212, 191, 0.55) !important;
+            box-shadow: 0 12px 26px -12px rgba(15, 118, 110, 0.55), 0 0 22px -8px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+            color: #FFFFFF !important;
+        }
+        /* — বকেয়া বক্স: হালকা লাল আভা (বর্ডার + গ্লো); গ্রেডিয়েন্ট একই থাকে — */
+        #app .bg-white.admin-stat-card--due {
+            border-color: rgba(251, 113, 133, 0.55) !important;
+            box-shadow: 0 12px 26px -12px rgba(15, 118, 110, 0.55), 0 0 22px -8px rgba(244, 63, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+        }
+        /* — স্ট্যাট কার্ডের ছোট আইকন — */
+        #app .admin-stat-card .admin-stat-icon { display: inline-flex; }
+        #app .admin-stat-card .admin-stat-icon svg { width: 0.95rem; height: 0.95rem; }
     </style>
 </head>
 <body class="bg-stone-100 text-slate-800 min-h-screen antialiased selection:bg-gold-200 selection:text-emerald-950">
@@ -4357,6 +4426,7 @@
             users: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
             guest: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>`,
             bell: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>`,
+            megaphone: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73"/></svg>`,
             logout: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>`,
             wallet: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>`,
             calendar: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
@@ -4805,6 +4875,9 @@
             blockedUsers: [], // [{ id: userId, userId, reason, blockedAt }] — শেয়ার করা ক্লাউড ডেটাতেই থাকে
             userLicenses: [], // [{ id, userId, endsAt, createdAt }] — সময়ভিত্তিক লাইসেন্স; endsAt = epoch ms
             ownerMessages: [], // [{ id, userId, text, sentAt, seen }] — নির্দিষ্ট ব্যক্তিকে পাঠানো নোটিফিকেশন-মেসেজ
+            notices: [], // [{ id, text, postedAt }] — হেডলাইন নোটিশ; শুধু মেইন অ্যাডমিন পোস্ট/এডিট/ডিলিট করেন, মেম্বার প্যানেলের উপরে ব্যানার হিসেবে দেখায়
+            noticeDraft: '', // হেডলাইন নোটিশ লেখার খসড়া
+            noticeEditId: null, // এডিট চলমান নোটিশের id (null হলে নতুন পোস্ট)
 
             users: [],
             meals: [],
@@ -5283,7 +5356,8 @@
                 transactions: state.transactions,
                 blockedUsers: state.blockedUsers,
                 userLicenses: state.userLicenses,
-                ownerMessages: state.ownerMessages
+                ownerMessages: state.ownerMessages,
+                notices: state.notices
             };
         }
 
@@ -5608,7 +5682,7 @@
                 if (!basePayload || !Array.isArray(basePayload.users)) return mergeLocalOnlyUsers(cloudJson, localJson);
 
                 let changed = false;
-                const COLLECTIONS = ['users', 'meals', 'bazarSchedule', 'dailyBazarLogs', 'otherExpenses', 'otherBills', 'fines', 'gasPurchases', 'transactions', 'blockedUsers', 'userLicenses', 'ownerMessages'];
+                const COLLECTIONS = ['users', 'meals', 'bazarSchedule', 'dailyBazarLogs', 'otherExpenses', 'otherBills', 'fines', 'gasPurchases', 'transactions', 'blockedUsers', 'userLicenses', 'ownerMessages', 'notices'];
                 COLLECTIONS.forEach(key => {
                     const cloudArr = Array.isArray(cloudPayload[key]) ? cloudPayload[key] : [];
                     const localArr = Array.isArray(localPayload[key]) ? localPayload[key] : [];
@@ -5887,6 +5961,7 @@
             state.blockedUsers = Array.isArray(parsed.blockedUsers) ? parsed.blockedUsers : [];
             state.userLicenses = Array.isArray(parsed.userLicenses) ? parsed.userLicenses : [];
             state.ownerMessages = Array.isArray(parsed.ownerMessages) ? parsed.ownerMessages : [];
+            state.notices = Array.isArray(parsed.notices) ? parsed.notices : [];
             // পুরনো ভার্সনের ডেটা মাইগ্রেশন: আগে 'অন্যান্য খরচ' সিলেক্ট করা
             // মেম্বারদের ব্যালেন্স থেকে কাটত — সেসব এন্ট্রি আসলে বিল, তাই
             // 'অন্যান্য বিল'-এ সরিয়ে নেওয়া হলো (ব্যালেন্স আগেই কাটা আছে,
@@ -5953,6 +6028,64 @@
 
             syncDocumentTitle();
             saveData();
+        }
+
+        // হেডলাইন নোটিশ (শুধু মেইন অ্যাডমিন): পোস্ট / এডিট / ডিলিট —
+        // নোটিশগুলো শেয়ার করা ক্লাউড ডেটায় (state.notices) থাকে, তাই
+        // সব ফোনের মেম্বার প্যানেলের উপরে ব্যানার হিসেবে লাইভ দেখায়।
+        function setNoticeDraftField(value) {
+            state.noticeDraft = value == null ? '' : String(value);
+        }
+
+        function postNotice() {
+            if (!isMainAdmin(getCurrentUser())) { showToast('শুধু মেইন অ্যাডমিন নোটিশ পোস্ট করতে পারবেন।', 'error'); return; }
+            const text = (state.noticeDraft || '').trim();
+            if (!text) { showToast('নোটিশের লেখাটি লিখুন।', 'error'); return; }
+            if (state.noticeEditId) {
+                const n = (state.notices || []).find(x => x && x.id === state.noticeEditId);
+                if (n) n.text = text;
+                state.noticeEditId = null;
+                showToast('নোটিশ এডিট করা হয়েছে।');
+            } else {
+                if (!Array.isArray(state.notices)) state.notices = [];
+                state.notices.push({ id: generateId('notice'), text, postedAt: getTodayStr() });
+                showToast('নোটিশ পোস্ট করা হয়েছে।');
+            }
+            state.noticeDraft = '';
+            saveData();
+            render();
+        }
+
+        function startEditNotice(id) {
+            if (!isMainAdmin(getCurrentUser())) { showToast('শুধু মেইন অ্যাডমিন নোটিশ এডিট করতে পারবেন।', 'error'); return; }
+            const n = (state.notices || []).find(x => x && x.id === id);
+            if (!n) return;
+            state.noticeEditId = id;
+            state.noticeDraft = n.text || '';
+            render();
+        }
+
+        function cancelEditNotice() {
+            state.noticeEditId = null;
+            state.noticeDraft = '';
+            render();
+        }
+
+        function deleteNotice(id) {
+            if (!isMainAdmin(getCurrentUser())) { showToast('শুধু মেইন অ্যাডমিন নোটিশ ডিলিট করতে পারবেন।', 'error'); return; }
+            openConfirmModal(
+                'নোটিশ ডিলিট করবেন?',
+                'এই নোটিশটি মেম্বার প্যানেলের ব্যানার থেকে মুছে যাবে।',
+                'হ্যাঁ, ডিলিট করুন',
+                'bg-rose-600 hover:bg-rose-700',
+                () => {
+                    state.notices = (state.notices || []).filter(x => x && x.id !== id);
+                    if (state.noticeEditId === id) { state.noticeEditId = null; state.noticeDraft = ''; }
+                    saveData();
+                    render();
+                    showToast('নোটিশ ডিলিট করা হয়েছে।', 'info');
+                }
+            );
         }
 
         function askResetDemoData() {
@@ -10190,27 +10323,58 @@
                     <!-- Quick Summary Cards -->
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="admin-stat-card admin-stat-card--members bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-                            <div class="text-xs text-slate-500 font-medium">মোট মেম্বার</div>
+                            <div class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><span class="admin-stat-icon">${ICONS.users}</span>মোট মেম্বার</div>
                             <div class="text-2xl font-extrabold text-slate-900 mt-1">${approved.length} জন</div>
                             <div class="text-[11px] text-emerald-600 font-bold mt-1">অনুমোদিত</div>
                         </div>
                         <div class="admin-stat-card admin-stat-card--balance bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-                            <div class="text-xs text-slate-500 font-medium">${MONTHS_BN[state.selectedMonth]} মেস ব্যালেন্স</div>
+                            <div class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><span class="admin-stat-icon">${ICONS.wallet}</span>${MONTHS_BN[state.selectedMonth]} মেস ব্যালেন্স</div>
                             <div class="text-2xl font-extrabold ${monthBalance.balance >= 0 ? 'text-emerald-700' : 'text-rose-600'} mt-1">৳${monthBalance.balance}</div>
                             <div class="text-[11px] text-slate-500 mt-1">এই মাসে জমা ৳${monthBalance.totalDeposits} • খরচ ৳${monthBalance.totalCharges}</div>
                             <div class="text-[11px] text-slate-400 mt-0.5">সব মাস মিলিয়ে মোট ব্যালেন্স: ৳${totalBalance}</div>
                         </div>
                         <div class="admin-stat-card admin-stat-card--meals bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-                            <div class="text-xs text-slate-500 font-medium">${MONTHS_BN[state.selectedMonth]} মিল এন্ট্রি</div>
+                            <div class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><span class="admin-stat-icon">${ICONS.utensils}</span>${MONTHS_BN[state.selectedMonth]} মিল এন্ট্রি</div>
                             <div class="text-2xl font-extrabold text-indigo-700 mt-1">${monthMeals.length} বেলা</div>
                             <div class="text-[11px] text-slate-500 mt-1">সকাল/দুপুর/রাত</div>
                         </div>
                         <div class="admin-stat-card admin-stat-card--due bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-                            <div class="text-xs text-slate-500 font-medium">বকেয়া আছে</div>
+                            <div class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><span class="admin-stat-icon">${ICONS.fine}</span>বকেয়া আছে</div>
                             <div class="text-2xl font-extrabold text-rose-600 mt-1">${dueMembers.length} জন</div>
                             <div class="text-[11px] text-rose-500 font-bold mt-1">টাকা বাকি</div>
                         </div>
                     </div>
+
+                    ${viewerIsMain ? `
+                    <!-- হেডলাইন নোটিশ — মেইন অ্যাডমিন পোস্ট/এডিট করেন; মেম্বার প্যানেলের উপরে ব্যানার হিসেবে দেখায় -->
+                    <div class="notice-admin-card bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="text-emerald-600">${ICONS.megaphone}</span> হেডলাইন নোটিশ</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">মেম্বারদের জন্য নোটিশ লিখুন — মেম্বার প্যানেলের একদম উপরে সুন্দর ব্যানার হিসেবে দেখাবে।</p>
+                        <div class="flex gap-2">
+                            <input data-fn-input="setNoticeDraftField" data-args-input="tv" value="${escapeHtml(state.noticeDraft)}" placeholder="নোটিশ লিখুন..."
+                                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-400" />
+                            <button data-fn-click="postNotice"
+                                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0 transition">${state.noticeEditId ? 'সেভ করুন' : 'পোস্ট করুন'}</button>
+                            ${state.noticeEditId ? `<button data-fn-click="cancelEditNotice" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold shrink-0 transition">বাতিল</button>` : ''}
+                        </div>
+                        ${(state.notices || []).length === 0 ? `
+                            <p class="text-xs text-slate-400">এখনো কোনো নোটিশ পোস্ট করা হয়নি।</p>
+                        ` : `
+                        <div class="space-y-2">
+                            ${(state.notices || []).slice().sort((a, b) => String(b.postedAt || '').localeCompare(String(a.postedAt || ''))).map(n => `
+                            <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 [&>svg]:w-4 [&>svg]:h-4">${ICONS.megaphone}</span>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(n.text)}</p>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">${formatDateBN(n.postedAt)}</div>
+                                </div>
+                                <div class="flex gap-1.5 shrink-0">
+                                    <button data-fn-click="startEditNotice" data-args-click="s:${n.id}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-emerald-700 text-[11px] font-bold">এডিট</button>
+                                    <button data-fn-click="deleteNotice" data-args-click="s:${n.id}" class="px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 text-[11px] font-bold">ডিলিট</button>
+                                </div>
+                            </div>`).join('')}
+                        </div>`}
+                    </div>` : ''}
 
                     <!-- দুইটি আলাদা লিংক: মেম্বার লিংক ও অ্যাডমিন লিংক (শুধু মেইন অ্যাডমিন দেখবেন) -->
                     ${viewerIsMain ? `
@@ -12138,6 +12302,19 @@
                         <button data-fn-click="togglePanelMode" class="px-3.5 py-2 rounded-xl bg-white text-violet-700 text-xs font-extrabold shadow-sm shrink-0">অ্যাডমিন প্যানেলে যান</button>
                     </div>` : ''}
 
+                    ${(state.notices || []).length > 0 ? `
+                    <!-- হেডলাইন নোটিশ — মেইন অ্যাডমিনের পোস্ট করা নোটিশ, সব মেম্বার দেখে -->
+                    <div class="space-y-2.5">
+                        ${(state.notices || []).slice().sort((a, b) => String(b.postedAt || '').localeCompare(String(a.postedAt || ''))).map(n => `
+                        <div class="notice-banner rounded-3xl p-4 flex items-start gap-3">
+                            <span class="notice-banner-icon w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">${ICONS.megaphone}</span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-bold text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(n.text)}</p>
+                                <div class="text-[11px] text-slate-500 mt-1">${formatDateBN(n.postedAt)}</div>
+                            </div>
+                        </div>`).join('')}
+                    </div>` : ''}
+
                     <!-- Balance Hero Card — নির্বাচিত মাসের ব্যালেন্স (প্রতি মাসের হিসাব আলাদা) -->
                     <div class="member-balance-hero ${isPositive ? 'member-balance-hero--deposit' : ''} rounded-3xl p-3.5 sm:p-4 text-white shadow-xl ${
                         isPositive
@@ -12167,10 +12344,10 @@
                     <div class="member-nav-grid grid grid-cols-2 sm:grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm">
                         ${navItems.map(item => `
                             <button data-fn-click="setActiveTab" data-args-click="s:${item.id}"
-                                class="member-nav-btn member-nav-btn--${item.id} py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                                class="member-nav-btn member-nav-btn--${item.id} py-3 px-2.5 rounded-3xl text-xs font-bold flex items-center justify-center gap-2 transition ${
                                     activeMemberTab === item.id ? 'is-active' : 'text-slate-600 hover:bg-slate-100'
                                 }">
-                                ${item.icon} <span>${item.label}</span>
+                                <span class="member-nav-icon-tile">${item.icon}</span> <span>${item.label}</span>
                             </button>
                         `).join('')}
                     </div>
@@ -12413,6 +12590,11 @@
             askDeleteFine: askDeleteFine,
             askDeleteAllHistory: askDeleteAllHistory,
             askResetDemoData: askResetDemoData,
+            cancelEditNotice: cancelEditNotice,
+            deleteNotice: deleteNotice,
+            postNotice: postNotice,
+            setNoticeDraftField: setNoticeDraftField,
+            startEditNotice: startEditNotice,
             cancelBazarEdit: cancelBazarEdit,
             cancelDailyBazarEdit: cancelDailyBazarEdit,
             cancelGasEdit: cancelGasEdit,
