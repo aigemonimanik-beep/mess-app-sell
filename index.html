@@ -3830,7 +3830,7 @@
         /* =========================================================================
            1. CONSTANTS, LABELS & INLINE SVG ICONS
            ========================================================================= */
-        const STORAGE_KEY = 'mess_hisab_mini_app_v2';
+        const STORAGE_KEY = 'mess_app_sell_v1';
         const GUEST_MEAL_EXTRA_FEE = 10; // দৈনিক গেস্ট চার্জ: প্রতি গেস্টের জন্য দিনে একবারই অতিরিক্ত ১০ টাকা — শুধু দুপুর/রাতের গেস্টে প্রযোজ্য (সকালে প্রযোজ্য নয়)
 
         /* ---------------------------------------------------------------------
@@ -3883,7 +3883,7 @@
            মেম্বার লিংকের সেশন আর অ্যাডমিন লিংকের সেশন সম্পূর্ণ আলাদা —
            এক লিংকের লগইন অন্য লিংকে কখনো কাজ করবে না।
            --------------------------------------------------------------------- */
-        const SESSION_KEY_PREFIX = 'mess_hisab_session_v1_';
+        const SESSION_KEY_PREFIX = 'mess_app_sell_session_v1_';
         function sessionStorageKey() {
             return SESSION_KEY_PREFIX + ENTRY_MODE;
         }
@@ -3960,7 +3960,7 @@
            অবস্থা দেখানোর জন্য — এটা লগইন নয়), আর ক্লাউড সিঙ্কে ডেটা
            বদলালেই পেজ আবার রেন্ডার হয় বলে অবস্থা লাইভ আপডেট হয়।
            --------------------------------------------------------------------- */
-        const MY_REQUEST_KEY = 'mess_hisab_myrequest_v1';
+        const MY_REQUEST_KEY = 'mess_app_sell_myrequest_v1';
         function saveMyRequest(user) {
             if (!user) return;
             try {
@@ -5261,8 +5261,8 @@
             if (changed) saveData();
         }
 
-        // এই বুটে লোকাল ডেটা একদম না থাকায় ডেমো সিড তৈরি হয়েছে কিনা — ক্লাউড
-        // মাইগ্রেশন/মার্জের সময় ডেমো ডেটা যেন আসল ক্লাউড ডেটার সাথে মিশে না যায়
+        // এই বুটে লোকাল ডেটা একদম না থাকায় ফ্রেশ সিড তৈরি হয়েছে কিনা — ক্লাউড
+        // মাইগ্রেশন/মার্জের সময় ফ্রেশ ডেটা যেন আসল ক্লাউড ডেটার সাথে মিশে না যায়
         let bootSeededFresh = false;
 
         // অ্যাপের সব ডেটার একটাই পেলোড — লোকাল ক্যাশে (localStorage) আর ক্লাউডে
@@ -5925,200 +5925,31 @@
                     }
                 }
             } catch (e) {
-                // Fallback to fresh demo seed data
+                // Fallback to fresh empty data
             }
             bootSeededFresh = true;
-            seedDemoData();
+            seedFreshData();
         }
 
-        function seedDemoData() {
-            const y = INITIAL_YEAR;
-            const m = INITIAL_MONTH;
-            const mStr = pad2(m + 1);
-
+        // সেল কপি: একদম খালি (ফ্রেশ) শুরু — কোনো ডেমো মেম্বার, মিল বা হিসাব নেই।
+        // ক্রেতা নিজের মেসের নাম, মেম্বার ও হিসাব নতুন করে বসাবেন।
+        function seedFreshData() {
             state.messName = 'আদর্শ ছাত্রাবাস';
             state.messSubtitle = 'স্কুল ও কলেজ মেস ম্যানেজমেন্ট';
             state.messLogo = '';
 
-            // দ্রষ্টব্য: কোনো সিড করা মেইন অ্যাডমিন অ্যাকাউন্ট রাখা হয়নি — কোনো
-            // অ্যাডমিন নাম্বার/পাসওয়ার্ড অ্যাপের কোডে থাকে না। অ্যাডমিন লিংক
-            // খুললে ক্লাউডে কোনো মেইন অ্যাডমিন অ্যাকাউন্ট না থাকলে অ্যাকাউন্টটি
-            // ফর্ম ছাড়াই তৈরি হয়ে সরাসরি প্রবেশ হয় (tryAdminLinkAutoEnter
-            // দেখুন); পূর্ণ লিংকে আগের মতো একবারের সেটআপ ফর্ম আসে।
-            state.users = [
-                {
-                    id: 'u_1',
-                    name: 'রাহুল ইসলাম',
-                    mobile: '01711111111',
-                    room: 'রুম ২০১',
-                    password: '1234',
-                    role: 'member',
-                    status: 'approved',
-                    balance: 2030,
-                    joinedAt: `${y}-${mStr}-01`
-                },
-                {
-                    id: 'u_2',
-                    name: 'তানভীর আহমেদ',
-                    mobile: '01722222222',
-                    room: 'রুম ২০২',
-                    password: '1234',
-                    role: 'member',
-                    status: 'approved',
-                    balance: 1490,
-                    joinedAt: `${y}-${mStr}-01`,
-                    // ডেমো: মেইন অ্যাডমিন ১ মাসের জন্য সাব-অ্যাডমিন অ্যাক্সেস দিয়েছেন
-                    isSubAdmin: true,
-                    subAdminGrantedAt: `${y}-${mStr}-01`,
-                    subAdminStartsAt: `${y}-${mStr}-01`,
-                    subAdminExpiresAt: addMonthsToDateStr(`${y}-${mStr}-01`, 1)
-                },
-                {
-                    id: 'u_3',
-                    name: 'সাকিব হাসান',
-                    mobile: '01733333333',
-                    room: 'রুম ২০৩',
-                    password: '1234',
-                    role: 'member',
-                    status: 'approved',
-                    balance: -150,
-                    joinedAt: `${y}-${mStr}-01`
-                },
-                {
-                    id: 'u_4',
-                    name: 'মাহমুদুল হক',
-                    mobile: '01744444444',
-                    room: 'রুম ২০৪',
-                    password: '1234',
-                    role: 'member',
-                    status: 'approved',
-                    balance: 1090,
-                    joinedAt: `${y}-${mStr}-01`
-                },
-                {
-                    id: 'u_5',
-                    name: 'নাঈম হোসেন (নতুন)',
-                    mobile: '01755555555',
-                    room: 'রুম ২০৫',
-                    password: '1234',
-                    role: 'member',
-                    status: 'pending',
-                    balance: 0,
-                    joinedAt: getTodayStr()
-                },
-                {
-                    // ডেমো: এই মেম্বার মেস ছেড়ে গেছেন — মেইন অ্যাডমিন হিসাব মিটিয়ে ক্লোজ করে দিয়েছেন
-                    id: 'u_6',
-                    name: 'আরিফুল ইসলাম',
-                    mobile: '01766666666',
-                    room: 'রুম ২০৬',
-                    password: '1234',
-                    role: 'member',
-                    status: 'closed',
-                    balance: 0,
-                    joinedAt: `${y}-${mStr}-01`,
-                    closedAt: `${y}-${mStr}-02`,
-                    closeNote: 'মেস ছেড়ে বাড়ি চলে গেছেন',
-                    closedByName: 'মেস ম্যানেজার (অ্যাডমিন)',
-                    finalBalanceBeforeClose: 750,
-                    closedSettlementAmount: 750
-                }
-            ];
-
-            const day1 = `${y}-${mStr}-01`;
-            const day2 = `${y}-${mStr}-02`;
-
-            state.meals = [
-                {
-                    id: generateId('meal'), year: y, month: m, date: day1, slot: 'morning', rate: 10,
-                    records: { u_1: true, u_2: true, u_3: false, u_4: true },
-                    guestRecords: { u_1: 0, u_2: 0, u_3: 0, u_4: 0 }
-                },
-                {
-                    id: generateId('meal'), year: y, month: m, date: day1, slot: 'lunch', rate: 50,
-                    records: { u_1: true, u_2: true, u_3: true, u_4: true },
-                    guestRecords: { u_1: 1, u_2: 0, u_3: 0, u_4: 0 }
-                },
-                {
-                    id: generateId('meal'), year: y, month: m, date: day1, slot: 'dinner', rate: 50,
-                    records: { u_1: false, u_2: true, u_3: true, u_4: true },
-                    guestRecords: { u_1: 0, u_2: 0, u_3: 0, u_4: 0 }
-                },
-                {
-                    id: generateId('meal'), year: y, month: m, date: day2, slot: 'lunch', rate: 50,
-                    records: { u_1: true, u_2: false, u_3: true, u_4: true },
-                    guestRecords: { u_1: 0, u_2: 0, u_3: 0, u_4: 0 }
-                },
-                {
-                    id: generateId('meal'), year: y, month: m, date: day2, slot: 'dinner', rate: 50,
-                    records: { u_1: true, u_2: true, u_3: true, u_4: false },
-                    guestRecords: { u_1: 0, u_2: 0, u_3: 0, u_4: 0 }
-                }
-            ];
-
-            state.bazarSchedule = [
-                { id: generateId('bz'), year: y, month: m, date: `${y}-${mStr}-03`, userId: 'u_1', note: 'সকালের কাঁচাবাজার ও মাছ' },
-                { id: generateId('bz'), year: y, month: m, date: `${y}-${mStr}-07`, userId: 'u_2', note: 'চাল, ডাল ও তেল' },
-                { id: generateId('bz'), year: y, month: m, date: `${y}-${mStr}-11`, userId: 'u_3', note: 'মুরগি ও সবজি' },
-                { id: generateId('bz'), year: y, month: m, date: `${y}-${mStr}-15`, userId: 'u_4', note: 'সাপ্তাহিক বাজার' },
-                { id: generateId('bz'), year: y, month: m, date: `${y}-${mStr}-19`, userId: 'u_1', note: 'মাছ, ডিম ও মসলা' }
-            ];
-
-            state.dailyBazarLogs = createDefaultDailyBazarLogs(y, m);
-
-            state.otherExpenses = [
-                {
-                    id: generateId('oth'), year: y, month: m, date: day1,
-                    title: 'মেসের পানির ফিল্টার ও পরিষ্কার সামগ্রী', amount: 1200
-                }
-            ];
-
-            state.otherBills = [
-                {
-                    id: generateId('bil'), year: y, month: m, date: day1,
-                    title: 'বুয়া ও Wi-Fi বিল', amount: 250,
-                    memberIds: ['u_1', 'u_2', 'u_3', 'u_4']
-                }
-            ];
-
-            state.gasPurchases = createDefaultGasPurchases(y, m);
-
-            state.transactions = [
-                { id: generateId('tx'), userId: 'u_6', year: y, month: m, date: day2, type: 'settlement', amount: -750, description: 'হিসাব ক্লোজ — জমা টাকা ফেরত (৳৭৫০) • মেস ছেড়ে বাড়ি চলে গেছেন' },
-                { id: generateId('tx'), userId: 'u_6', year: y, month: m, date: day1, type: 'deposit', amount: 1000, description: 'মাসের শুরুতে জমা' },
-                { id: generateId('tx'), userId: 'u_6', year: y, month: m, date: day1, type: 'other_bill', amount: -250, description: 'অন্যান্য বিল: বুয়া ও Wi-Fi বিল' },
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day1, type: 'deposit', amount: 2500, description: 'মাসের শুরুতে জমা' },
-                { id: generateId('tx'), userId: 'u_2', year: y, month: m, date: day1, type: 'deposit', amount: 1900, description: 'মাসের শুরুতে জমা' },
-                { id: generateId('tx'), userId: 'u_3', year: y, month: m, date: day1, type: 'deposit', amount: 300, description: 'আংশিক জমা' },
-                { id: generateId('tx'), userId: 'u_4', year: y, month: m, date: day1, type: 'deposit', amount: 1500, description: 'মাসের শুরুতে জমা' },
-
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day1, type: 'other_bill', amount: -250, description: 'অন্যান্য বিল: বুয়া ও Wi-Fi বিল' },
-                { id: generateId('tx'), userId: 'u_2', year: y, month: m, date: day1, type: 'other_bill', amount: -250, description: 'অন্যান্য বিল: বুয়া ও Wi-Fi বিল' },
-                { id: generateId('tx'), userId: 'u_3', year: y, month: m, date: day1, type: 'other_bill', amount: -250, description: 'অন্যান্য বিল: বুয়া ও Wi-Fi বিল' },
-                { id: generateId('tx'), userId: 'u_4', year: y, month: m, date: day1, type: 'other_bill', amount: -250, description: 'অন্যান্য বিল: বুয়া ও Wi-Fi বিল' },
-
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day1, type: 'meal', amount: -10, description: `সকাল মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_2', year: y, month: m, date: day1, type: 'meal', amount: -10, description: `সকাল মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_4', year: y, month: m, date: day1, type: 'meal', amount: -10, description: `সকাল মিল (${formatDateBN(day1)})` },
-
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day1, type: 'meal', amount: -100, description: `দুপুর মিল + ১ গেস্ট মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day1, type: 'guest_fee', amount: -10, description: `গেস্ট মিল অতিরিক্ত চার্জ (দুপুর ১ জন × ৳১০) — ${formatDateBN(day1)}` },
-                { id: generateId('tx'), userId: 'u_2', year: y, month: m, date: day1, type: 'meal', amount: -50, description: `দুপুর মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_3', year: y, month: m, date: day1, type: 'meal', amount: -50, description: `দুপুর মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_4', year: y, month: m, date: day1, type: 'meal', amount: -50, description: `দুপুর মিল (${formatDateBN(day1)})` },
-
-                { id: generateId('tx'), userId: 'u_2', year: y, month: m, date: day1, type: 'meal', amount: -50, description: `রাত মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_3', year: y, month: m, date: day1, type: 'meal', amount: -50, description: `রাত মিল (${formatDateBN(day1)})` },
-                { id: generateId('tx'), userId: 'u_4', year: y, month: m, date: day1, type: 'meal', amount: -50, description: `রাত মিল (${formatDateBN(day1)})` },
-
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day2, type: 'meal', amount: -50, description: `দুপুর মিল (${formatDateBN(day2)})` },
-                { id: generateId('tx'), userId: 'u_3', year: y, month: m, date: day2, type: 'meal', amount: -50, description: `দুপুর মিল (${formatDateBN(day2)})` },
-                { id: generateId('tx'), userId: 'u_4', year: y, month: m, date: day2, type: 'meal', amount: -50, description: `দুপুর মিল (${formatDateBN(day2)})` },
-
-                { id: generateId('tx'), userId: 'u_1', year: y, month: m, date: day2, type: 'meal', amount: -50, description: `রাত মিল (${formatDateBN(day2)})` },
-                { id: generateId('tx'), userId: 'u_2', year: y, month: m, date: day2, type: 'meal', amount: -50, description: `রাত মিল (${formatDateBN(day2)})` },
-                { id: generateId('tx'), userId: 'u_3', year: y, month: m, date: day2, type: 'meal', amount: -50, description: `রাত মিল (${formatDateBN(day2)})` }
-            ];
+            state.users = [];
+            state.meals = [];
+            state.bazarSchedule = [];
+            state.dailyBazarLogs = [];
+            state.otherExpenses = [];
+            state.otherBills = [];
+            state.fines = [];
+            state.gasPurchases = [];
+            state.transactions = [];
+            state.blockedUsers = [];
+            state.userLicenses = [];
+            state.ownerMessages = [];
 
             syncDocumentTitle();
             saveData();
@@ -6126,12 +5957,12 @@
 
         function askResetDemoData() {
             openConfirmModal(
-                'ডেমো ডেটা রিসেট করবেন?',
-                'এতে আপনার করা সব পরিবর্তন মুছে গিয়ে অ্যাপটি আবার শুরুর ডেমো অবস্থায় ফিরে যাবে।',
+                'সব ডেটা মুছে ফেলবেন?',
+                'এতে সব মেম্বার, মিল, বাজার ও হিসাব মুছে গিয়ে অ্যাপটি একদম খালি অবস্থায় ফিরে যাবে।',
                 'হ্যাঁ, রিসেট করুন',
                 'bg-rose-600 hover:bg-rose-700',
                 () => {
-                    seedDemoData();
+                    seedFreshData();
                     // রিসেটের পর কোনো অ্যাডমিন অ্যাকাউন্ট থাকে না — লগআউট করে
                     // সেশন মুছে দেওয়া হলো, যাতে অ্যাডমিন সেটআপ স্ক্রিন থেকে
                     // নতুন করে মেইন অ্যাডমিন অ্যাকাউন্ট তৈরি করা যায়
@@ -11782,7 +11613,7 @@
                                 ${ICONS.users} <span class="hidden sm:inline">আমার মেম্বার ভিউ</span>
                             </button>` : ''}
                             ${mainAdmin ? `
-                            <button data-fn-click="askResetDemoData" title="ডেমো ডেটা রিসেট"
+                            <button data-fn-click="askResetDemoData" title="ডেটা রিসেট"
                                 class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
                                 ${ICONS.refresh}
                             </button>` : ''}
